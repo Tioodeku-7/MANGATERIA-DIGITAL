@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nivel Nerd Mangás - Login</title>
+    <link rel="stylesheet" href="styles/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Nivel Nerd Mangás</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="cadastro.html">Cadastrar</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+    
+    <main>
+        <form id="loginForm" class="login-form">
+            <h2>Login</h2>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Senha" required>
+            <label><input type="checkbox" id="remember"> Lembrar-me</label>
+            <button type="submit">Entrar</button>
+            <p id="errorMsg"></p>
+        </form>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 Nivel Nerd Mangás.</p>
+    </footer>
+    
+    <script src="scripts/login.js"></script>
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+    const nav = document.querySelector('nav');
+    if (loggedInUser) {
+        nav.innerHTML = `<a href="index.html">Home</a><span style="color: #03dac6; margin: 0 1rem;">Bem-vindo, ${loggedInUser.name}!</span><a href="#" onclick="logout()" style="color: #ff6b6b;">Logout</a>`;
+    }
+});
+function logout() {
+    localStorage.removeItem('loggedInUser');
+    localStorage.removeItem('rememberUser');
+    window.location.reload();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nivel Nerd Mangás - Home</title>
+    <link rel="stylesheet" href="styles/home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Nivel Nerd Mangás</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="cadastro.html">Cadastrar</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+    
+    <main>
+        <section class="carousel">
+            <div class="carousel-container">
+                <img src="assets/images/banner1.jpg" alt="Banner 1">
+                <img src="assets/images/banner2.jpg" alt="Banner 2">
+                <img src="assets/images/banner3.jpg" alt="Banner 3">
+            </div>
+        </section>
+        
+        <section class="search">
+            <input type="text" id="searchInput" placeholder="Buscar mangá...">
+        </section>
+        
+        <section class="categories">
+            <h2>Categorias</h2>
+            <div class="category-list">
+                <button class="category-btn" data-category="acao">Ação</button>
+                <button class="category-btn" data-category="comedia">Comédia</button>
+                <button class="category-btn" data-category="romance">Romance</button>
+                <button class="category-btn" data-category="seinen">Seinen</button>
+                <button class="category-btn" data-category="shoujo">Shoujo</button>
+            </div>
+        </section>
+        
+        <section class="highlights">
+            <h2>Destaques Semanais</h2>
+            <div class="manga-grid" id="mangaGrid">
+                <!-- Mangás carregados via JS -->
+            </div>
+        </section>
+        
+        <section class="recommendations">
+            <h2>Recomendações</h2>
+            <div class="manga-grid" id="recommendationsGrid">
+                <!-- Recomendações carregadas via JS -->
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 Nivel Nerd Mangás.</p>
+    </footer>
+    
+    <script src="scripts/shared.js"></script>
+    <script src="scripts/home.js"></script>
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+    const nav = document.querySelector('nav');
+    if (loggedInUser) {
+        nav.innerHTML = `<a href="index.html">Home</a><span style="color: #03dac6; margin: 0 1rem;">Bem-vindo, ${loggedInUser.name}!</span><a href="#" onclick="logout()" style="color: #ff6b6b;">Logout</a>`;
+    }
+});
+function logout() {
+    localStorage.removeItem('loggedInUser');
+    localStorage.removeItem('rememberUser');
+    window.location.reload();
+}
+</script>
+</body>
+</html>

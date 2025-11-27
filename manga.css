@@ -1,0 +1,222 @@
+/* Estilos gerais */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+    color: #e0e0e0;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(26, 26, 46, 0.9);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(98, 0, 234, 0.3);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, #6200ea, #03dac6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 10px rgba(98, 0, 234, 0.5);
+}
+
+nav a {
+    margin: 0 1rem;
+    color: #e0e0e0;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(45deg, #6200ea, #03dac6);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Detalhes do mangá */
+main {
+    margin-top: 80px;
+    padding: 2rem;
+}
+
+.manga-details {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    background: rgba(26, 26, 46, 0.8);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    animation: slideIn 0.6s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.manga-details img {
+    width: 250px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.manga-details img:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+.manga-details .info {
+    flex: 1;
+}
+
+.manga-details h1 {
+    margin: 0 0 1rem 0;
+    background: linear-gradient(45deg, #6200ea, #03dac6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 2.5rem;
+}
+
+.manga-details p {
+    margin: 0.5rem 0;
+    line-height: 1.6;
+    color: #bbb;
+}
+
+.button {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: linear-gradient(45deg, #6200ea, #3700b3);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 15px;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(98, 0, 234, 0.3);
+}
+
+.button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(98, 0, 234, 0.5);
+}
+
+/* Lista de capítulos */
+.chapters {
+    margin-top: 2rem;
+}
+
+.chapters h2 {
+    margin-bottom: 1.5rem;
+    background: linear-gradient(45deg, #6200ea, #03dac6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 2rem;
+    text-align: center;
+}
+
+.chapter-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.chapter-item {
+    background: rgba(26, 26, 46, 0.8);
+    padding: 1.5rem;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.chapter-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(98, 0, 234, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.chapter-item:hover::before {
+    left: 100%;
+}
+
+.chapter-item:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(98, 0, 234, 0.4);
+}
+
+.chapter-item a {
+    color: #e0e0e0;
+    text-decoration: none;
+    font-weight: 500;
+    display: block;
+    transition: color 0.3s ease;
+}
+
+.chapter-item:hover a {
+    color: #03dac6;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(26, 26, 46, 0.9);
+    color: #bbb;
+    margin-top: 3rem;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .manga-details {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 2rem;
+    }
+    
+    .manga-details img {
+        width: 200px;
+        height: 280px;
+    }
+    
+    .chapter-list {
+        grid-template-columns: 1fr;
+    }
+    
+    nav a {
+        margin: 0 0.5rem;
+    }
+}

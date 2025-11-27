@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nivel Nerd Mangás - Cadastro</title>
+    <link rel="stylesheet" href="styles/cadastro.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Nivel Nerd Mangás</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="cadastro.html">Cadastrar</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+    
+    <main>
+        <form id="registerForm" class="register-form">
+            <h2>Cadastre-se</h2>
+            <input type="text" id="name" placeholder="Nome" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Senha" required>
+            <input type="password" id="confirmPassword" placeholder="Confirmar Senha" required>
+            <button type="submit">Cadastrar</button>
+            <p id="errorMsg"></p>
+        </form>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 Nivel Nerd Mangás.</p>
+    </footer>
+    
+    <script src="scripts/cadastro.js"></script>
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+    const nav = document.querySelector('nav');
+    if (loggedInUser) {
+        nav.innerHTML = `<a href="index.html">Home</a><span style="color: #03dac6; margin: 0 1rem;">Bem-vindo, ${loggedInUser.name}!</span><a href="#" onclick="logout()" style="color: #ff6b6b;">Logout</a>`;
+    }
+});
+function logout() {
+    localStorage.removeItem('loggedInUser');
+    localStorage.removeItem('rememberUser');
+    window.location.reload();
+}
+</script>
+</body>
+</html>
